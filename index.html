@@ -529,7 +529,7 @@
     <div class="container">
       <div class="band reveal">
         <!-- Exploded-view background video: place craft-assembly.mp4 next to this file -->
-        <video id="craftVideo" class="craft-video" src="craft-assembly.mp4" autoplay muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+        <video id="craftVideo" class="craft-video" src="craft-assembly.mp4" autoplay loop muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
         <div>
           <span class="eyebrow">Made to be lived in</span>
           <h2 style="margin-top:16px">Built slowly. <em>Worn daily.</em></h2>
@@ -737,59 +737,6 @@
     var playPromise = heroVideo.play();
     if (playPromise && playPromise.catch) { playPromise.catch(function () { /* autoplay blocked or file missing: poster stays visible */ }); }
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { heroVideo.pause(); }
-  }
-
-  /* ---------- Craft video: boomerang (play forward, step backward, repeat) ---------- */
-  var craft = $('#craftVideo');
-  if (craft) {
-    var REVERSE_SPEED = 1;            // 1 = same speed as forward playback
-    var craftState = 'forward';       // 'forward' | 'reverse'
-    var craftRaf = 0, revStartTime = 0, revStartTs = 0;
-    var craftVisible = true;
-    var craftReduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    craft.muted = true;
-    craft.loop = false;
-
-    var craftForward = function () {
-      craftState = 'forward';
-      cancelAnimationFrame(craftRaf);
-      var pr = craft.play();
-      if (pr && pr.catch) { pr.catch(function () { /* autoplay blocked or file missing */ }); }
-    };
-    var reverseTick = function (ts) {
-      if (craftState !== 'reverse' || !craftVisible) return;
-      if (!revStartTs) revStartTs = ts;
-      var target = revStartTime - ((ts - revStartTs) / 1000) * REVERSE_SPEED;
-      if (target <= 0.03) { craft.currentTime = 0; craftForward(); return; }
-      if (!craft.seeking) { craft.currentTime = target; }   // skip frames while a seek is still in flight
-      craftRaf = requestAnimationFrame(reverseTick);
-    };
-    var craftReverse = function () {
-      craftState = 'reverse';
-      craft.pause();
-      cancelAnimationFrame(craftRaf);
-      revStartTime = craft.currentTime;
-      revStartTs = 0;
-      craftRaf = requestAnimationFrame(reverseTick);
-    };
-
-    // Reached the end of the forward pass: reassemble by stepping backward
-    craft.addEventListener('ended', function () {
-      craftState = 'reverse';
-      if (craftVisible && !craftReduced) craftReverse();
-    });
-    craft.addEventListener('play', function () { if (craftReduced) craft.pause(); });
-
-    // Only run while the banner is on screen
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        craftVisible = entries[0].isIntersecting;
-        if (craftReduced) return;
-        if (craftVisible) { if (craftState === 'reverse') craftReverse(); else craftForward(); }
-        else { cancelAnimationFrame(craftRaf); craft.pause(); }
-      }, { threshold: 0.05 }).observe(craft.parentNode);
-    }
-    if (craftReduced) { craft.pause(); }
   }
 
   /* ---------- Render products ---------- */
