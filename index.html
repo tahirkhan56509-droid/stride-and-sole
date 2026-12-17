@@ -110,15 +110,15 @@
   @keyframes ripple { to { transform: scale(4); opacity: 0; } }
 
   /* ---------- Hero ---------- */
-  .hero { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; min-height: min(88vh, 820px); padding: 90px 0 110px; }
-  /* Full-width, edge-to-edge background video */
-  .hero-bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; background: var(--bg);
-    -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, #000 78%, transparent 100%); }
+  .hero { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: center; min-height: 82vh; padding-top: 85px; }
   /* Burgundy & black overlay keeps copy sharp on the left, shoe clear on the right */
   .hero-overlay { position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background: linear-gradient(90deg, rgba(13, 10, 11, 0.92) 0%, rgba(45, 10, 18, 0.55) 50%, rgba(13, 10, 11, 0.4) 100%);
     -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, #000 78%, transparent 100%); }
-  .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+  .hero-grid { position: relative; z-index: 2; display: flex; gap: 56px; align-items: center; width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 6% 60px; }
+  .hero-copy { order: 1; flex: 1; text-align: left; }
+  .hero-visual { order: 2; flex: 1; position: relative; min-height: 460px; display: flex; align-items: center; justify-content: center; overflow: visible; }
+  .hero-shoe-video { display: block; position: relative; width: 100%; max-width: 540px; height: auto; object-fit: contain; margin: auto; transform: scale(0.84) translateY(-115px); transform-origin: center center; background: transparent; border: 0; border-radius: 0; box-shadow: none; mix-blend-mode: lighten; filter: drop-shadow(0 25px 35px rgba(0, 0, 0, 0.75)); }
   .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
   .eyebrow::before { content: ""; width: 36px; height: 1.5px; background: var(--gold); }
   .hero h1 { font-size: clamp(46px, 7.2vw, 96px); letter-spacing: -.025em; margin: 20px 0 24px; }
@@ -130,13 +130,11 @@
   .hero-stats span { font-size: 13px; color: var(--muted); letter-spacing: .04em; }
   .fade-up { opacity: 0; transform: translateY(30px); animation: fadeUp .95s var(--ease) forwards; animation-delay: calc(var(--i, 0) * .13s + .15s); }
   @keyframes fadeUp { to { opacity: 1; transform: none; } }
-  .hero-visual { position: relative; min-height: 460px; }
-
   @keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-20px) rotate(1deg); } }
   .hero-tag { position: absolute; z-index: 2; background: var(--surface); color: var(--text); border: 1px solid var(--gold-line); border-radius: 16px; padding: 12px 18px; box-shadow: 0 16px 36px rgba(0, 0, 0, .55); font-size: 13px; line-height: 1.35; color: var(--muted); }
   .hero-tag strong { display: block; font-family: var(--serif); font-size: 18px; color: var(--text); }
-  .hero-tag.t1 { left: -2%; bottom: 14%; animation: float 7s ease-in-out infinite reverse; }
-  .hero-tag.t2 { right: 0; top: 8%; animation: float 8s ease-in-out infinite; }
+  .hero-tag.t1 { left: 16px; bottom: 45px; animation: float 7s ease-in-out infinite reverse; }
+  .hero-tag.t2 { right: 16px; top: 10px; animation: float 8s ease-in-out infinite; }
   .hero-tag.t2 strong { color: var(--gold-soft); }
   .hero-fade { opacity: 0; animation: fadeIn 1.2s var(--ease) .35s forwards; }
   @keyframes fadeIn { to { opacity: 1; } }
@@ -364,10 +362,9 @@
     .nav { position: absolute; top: 100%; left: 0; right: 0; background: var(--surface); flex-direction: column; gap: 0; padding: 8px 24px 20px; border-bottom: 1px solid var(--gold-line); box-shadow: 0 20px 30px rgba(0, 0, 0, .6); clip-path: inset(0 0 100% 0); opacity: 0; transition: clip-path .45s var(--ease), opacity .3s; pointer-events: none; }
     .nav.open { clip-path: inset(0 0 -40px 0); opacity: 1; pointer-events: auto; }
     .nav a { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
-    .hero { padding: 60px 0 80px; min-height: 0; }
-    .hero-grid { grid-template-columns: 1fr; gap: 20px; }
-    .hero-visual { display: none; }
-    .hero-bg-video { object-position: 72% center; }
+    .hero { padding: 85px 0 80px; min-height: 82vh; }
+    .hero-grid { gap: 20px; }
+    .hero-visual { display: flex; }
     .hero-overlay { background: linear-gradient(180deg, rgba(13, 10, 11, 0.86) 0%, rgba(45, 10, 18, 0.7) 55%, rgba(13, 10, 11, 0.86) 100%); }
     .promise-grid { grid-template-columns: 1fr; }
     .section { padding: 64px 0; }
@@ -380,7 +377,6 @@
     .tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; margin-inline: -2px; }
     .tab { white-space: nowrap; }
     .hero-stats { gap: 24px; }
-    .hero-tag.t2 { display: none; }
     .band { padding: 40px 24px; border-radius: 24px; }
     .footer-grid { grid-template-columns: 1fr; gap: 36px; }
     .bag-btn .bag-label { display: none; }
@@ -394,6 +390,21 @@
     *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
     .fade-up, .hero-fade { opacity: 1; transform: none; }
     .reveal { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 768px) {
+    .hero { padding: 0; min-height: 0; }
+    .hero-grid { flex-direction: column; align-items: stretch; gap: 24px; }
+    .hero-grid.container { width: 100%; padding: 20px 16px 24px; }
+    .hero-copy { order: 1; width: 100%; text-align: center; }
+    .hero-copy .eyebrow { justify-content: center; }
+    .hero-copy p.lead { margin-inline: auto; }
+    .hero-cta { justify-content: center; }
+    .hero-stats { justify-content: center; margin-inline: auto; }
+    .hero-visual { order: 2; width: 100%; min-height: 280px; overflow: visible; }
+    .hero-shoe-video { width: 100%; max-width: 540px; max-height: 250px; object-fit: contain; transform: scale(0.92) translateY(-10px); }
+    .hero-tag.t1 { left: 16px; bottom: 45px; }
+    .hero-tag.t2 { right: 16px; top: 10px; }
   }
 </style>
 <script>
@@ -451,8 +462,6 @@
 <main id="top">
   <!-- Hero -->
   <section class="hero">
-    <!-- Full-bleed background video: place hero-shoe.mp4 next to this file -->
-    <video src="hero-shoe.mp4" autoplay loop muted playsinline preload="auto"></video>
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="container hero-grid">
       <div class="hero-copy">
@@ -472,6 +481,10 @@
         </div>
       </div>
       <div class="hero-visual hero-fade">
+        <video id="heroVideo" class="hero-shoe-video" autoplay loop muted playsinline preload="auto">
+          <source src="hero-shoe-clean.webm" type="video/webm">
+          <source src="hero-shoe.mp4" type="video/mp4">
+        </video>
         <div class="hero-tag t1"><strong>Summit Trail Runner</strong>From $125 · Best seller</div>
         <div class="hero-tag t2"><strong>★ 4.9</strong>2,400+ reviews</div>
       </div>
